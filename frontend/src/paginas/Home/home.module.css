@@ -12,10 +12,10 @@
 }
 
 .video_container {
-  width: 90% !important; /* Deja un 5% de margen a cada lado */
+  width: 90% !important; 
   max-width: 1000px;
   aspect-ratio: 16 / 9;
-  margin: 0 auto !important; /* Centrado automático IZQ y DER */
+  margin: 0 auto !important; 
   display: block !important;
   position: relative;
   box-sizing: border-box;
@@ -43,10 +43,6 @@
   width: 100%;
   position: relative;
 }
-
-/* * {
-  border: 1px solid red !important;
-} */
 
 @media (max-width: 768px) {
   .video_container {

@@ -22,8 +22,6 @@ export const Home = () => {
                     subtitulo={"Ya no se me para el tiempo"}
                     referencia={"home"}
                 />
-
-                {/* AQUÍ EMPIEZA EL FONDO DIFERENCIADO */}
                 <div>
                     <div className="container pt-5">
                         <CuentaAtras />
@@ -47,14 +45,9 @@ export const Home = () => {
                         <video
                             src={adelantogarra}
                             controls
-
-
                             className={`${styles.adelanto_garra}`}
                         />
                     </div>
-
-                    {/* Aquí puedes seguir añadiendo los demás componentes 
-                        como SliderHome, Videos, etc. */}
                 </div>
             </div>
         </>

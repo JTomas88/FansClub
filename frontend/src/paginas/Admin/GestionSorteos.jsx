@@ -342,16 +342,9 @@ export const GestionSorteos = () => {
         }
     };
 
-
-
-
     const handleDotClick = (index) => {
         setSelectedItem(selectedItem === index ? null : index);
     };
-
-
-
-
 
     return (
         <div className={styles.cuerpo_gestionSorteos} style={{ height: '85.8vh', overflowY: 'hidden', overflowX: 'hidden' }}>
@@ -595,8 +588,6 @@ export const GestionSorteos = () => {
                     </div>
                 )}
             </div>
-
-
         </div >
     )
 }

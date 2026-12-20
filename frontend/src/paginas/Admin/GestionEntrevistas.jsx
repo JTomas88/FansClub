@@ -229,8 +229,6 @@ export const GestionEntrevistas = () => {
         };
     }, []);
 
-
-
     return (
         <div className={styles.cuerpo_gestionentrevistas} style={{ height: '85.8vh', overflowY: 'hidden', overflowX: 'hidden' }}>
             {/* Sección para crear entrevistas */}

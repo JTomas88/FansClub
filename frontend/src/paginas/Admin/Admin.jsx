@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 
 export const Admin = () => {
     const navigate = useNavigate();
-    const [setDatoUsuario] = useState({})
+    const [datoUsuario, setDatoUsuario] = useState({});
 
     useEffect(() => {
         try {
@@ -46,11 +46,7 @@ export const Admin = () => {
                 <Link className="d-flex justify-content-center align-items-center" to="/admin/gestionsorteos">
                     <button type="button" className="btn btn-light">Sorteos</button>
                 </Link>
-
-
-
             </div>
         </div>
-
     )
 }

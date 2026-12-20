@@ -79,8 +79,6 @@ export const Contacto = () => {
 
     }
 
-
-
     return (
         <>
             <Seo
@@ -144,14 +142,8 @@ export const Contacto = () => {
                         </div>
                     )
                     }
-
-
-
                 </form >
-
             </div >
         </>
-
-
     )
 }

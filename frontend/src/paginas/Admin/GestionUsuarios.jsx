@@ -47,8 +47,6 @@ export const GestionUsuarios = () => {
         )
     }
 
-
-
     return (
         <div className="container-fluid" style={{ height: '85.8vh', overflowY: 'hidden', overflowX: 'hidden' }}>
             <div className={styles.tabla}>

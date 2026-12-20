@@ -101,8 +101,6 @@ export const GestionGalerias = () => {
         }
     }
 
-
-
     return (
         <div className={styles.bodyPage} style={{ height: '85.8vh', overflowY: 'hidden', overflowX: 'hidden' }}>
             <h2 className="text-center"

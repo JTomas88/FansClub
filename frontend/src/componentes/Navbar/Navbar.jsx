@@ -13,12 +13,9 @@ export const Navbar = () => {
 
 
     useEffect(() => {
-        // setDatoUsuario(JSON.parse(localStorage.getItem('loginData')))
+        setDatoUsuario(JSON.parse(localStorage.getItem('loginData')))
         setDatoUsuario(JSON.parse(localStorage.getItem('userData')))
     }, [store.userData])
-
-
-
 
 
     const irLogin = () => {
@@ -36,6 +33,10 @@ export const Navbar = () => {
             navbar.classList.remove("show");
         }
     };
+
+    const logout = () => {
+        
+    }
 
     return (
         <nav className={`p-2 navbar navbar-expand-lg bg-body-tertiary ${styles.enlaces}`} style={{ fontSize: "26px" }}>
@@ -62,7 +63,7 @@ export const Navbar = () => {
                         </li>
 
 
-                        {/*{datoUsuario?.token ? (
+                        {datoUsuario?.token ? (
                             <li className="nav-item dropdown" style={{ fontSize: "18px" }}>
                                 <a className="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                     Multimedia
@@ -98,10 +99,10 @@ export const Navbar = () => {
 
 
                             </>
-                        )}*/}
+                        )}
 
 
-                        {/*{datoUsuario?.token ? (
+                        {datoUsuario?.token ? (
                             <li className="nav-item" style={{ fontSize: "18px" }}>
                                 <Link className="nav-link" to="/sorteos" onClick={closeNavbar}>Sorteos</Link>
                             </li>
@@ -109,7 +110,7 @@ export const Navbar = () => {
                             <li className="nav-item" style={{ fontSize: "18px" }}>
                                 <Link className="nav-link" data-bs-toggle="modal" data-bs-target="#advertenciaLogin" onClick={closeNavbar} to="">Sorteos</Link>
                             </li>
-                        )}*/}
+                        )}
 
 
                         <li className="nav-item" style={{ fontSize: "18px" }}>
@@ -130,7 +131,7 @@ export const Navbar = () => {
                     </ul>
 
 
-                    {/* {datoUsuario?.token ? (
+                    {datoUsuario?.token ? (
                         <li className="dropdown" style={{ color: "black", listStyle: 'none' }}>
                             <button type="button" className={`${styles.font_name} btn dropdown-toggle fs-5`} data-bs-toggle="dropdown" aria-expanded="false">
                                 {datoUsuario.username}
@@ -162,7 +163,7 @@ export const Navbar = () => {
                                 </div>
                             </div>
                         )
-                    } */}
+                    }
                 </div>
             </div>
 

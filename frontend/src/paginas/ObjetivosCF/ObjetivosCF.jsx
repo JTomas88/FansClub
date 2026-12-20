@@ -21,7 +21,6 @@ export const ObjetivosCF = () => {
                         referencia={'home'}
                     />
                 </div>
-
                 <div className={styles.objetivoscf}>
                     <div className="row bg-black">
                         <h4 className={`fw-bold text-center titulo_movil ${styles.titulo}`}>
@@ -36,8 +35,6 @@ export const ObjetivosCF = () => {
 
                             </p>
                         </div>
-
-
                     </div>
                     <div className="row">
                         <div className={`col-6 ${styles.columna}`}>
@@ -73,7 +70,6 @@ export const ObjetivosCF = () => {
                         </div>
                     </div>
                 </div>
-
             </div >
         </>
     );

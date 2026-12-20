@@ -20,7 +20,7 @@ export const Agenda = () => {
     const [observaciones, setObservaciones] = useState('')
     const [setError] = useState('')
     const [sugerencias, setSugerencias] = useState([]);
-    const [idEditFila, setIdEditFila] = useState(null); //Almacena el Id de la fila que se está editando(
+    const [idEditFila, setIdEditFila] = useState(null); //Almacena el Id de la fila que se está editando
     const [filaEditada, setFilaEditada] = useState({}); // Almacenda los datos editados temporalmente.
     const [eventoAEliminar, setEventoAEliminar] = useState('')
 
@@ -50,10 +50,10 @@ export const Agenda = () => {
 
     /**PARA EDITAR CUALQUIER CAMPO DEL EVENTO
      * manejo del click del botón de editar
-     * 
-     * @param {setIdEditFila} Recoge el id del objeto seleccionado, en este caso el id de la fila. 
-     *                        Se utiliza en el html, dentro del if, para pasar al modo edición.
-     * @param {setFilaEditada} Agrega a la variable filaEditada los datos que recibe del obj 
+     * Recoge el id del objeto seleccionado, en este caso el id de la fila. Se utiliza en el html, dentro del if, para pasar al modo edición.
+     * @param {setIdEditFila} 
+     * Agrega a la variable filaEditada los datos que recibe del obj  
+     * @param {setFilaEditada} 
      */
     const handleEditClick = (row) => {
         setIdEditFila(row.evId);
@@ -273,9 +273,6 @@ export const Agenda = () => {
         }
     }
 
-
-
-
     return (
 
         <div className="container-fluid" style={{ overflowY: 'hidden', overflowX: 'hidden' }}>
@@ -360,8 +357,6 @@ export const Agenda = () => {
                     </div>
                 </div>
             </div>
-
-
 
             <div className={styles.tabla}>
                 <h2>Tabla de Conciertos y Agenda</h2>
@@ -490,8 +485,6 @@ export const Agenda = () => {
                                         </button>
                                     )}
 
-
-
                                     {/* //Botón eliminar y modal para confirmar eliminación */}
                                     <button className="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modaleliminarevento" onClick={() => setEventoAEliminar(evento.evId)}>
                                         <MdOutlineDelete />
@@ -513,12 +506,7 @@ export const Agenda = () => {
                                             </div>
                                         </div>
                                     </div>
-
-
-
                                 </td>
-
-
                             </tr>
                         ))}
                     </tbody>
