@@ -1,21 +1,34 @@
-@import url('https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap');
+@font-face {
+  font-family: 'Lince';
+  src: url('../../assets/Fuentes/PlayfairDisplaySC-Regular.ttf');
+  font-weight: bold;
+  font-style: normal;
+}
 
-/* Estilos base */
 .jumbotron_edit,
 .jumbotron_edit_home {
   position: relative;
   color: white;
+  height: 150px;
+}
+
+.titulo_home_centrado {
+  width: 100%;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .titulo_jumbo {
   display: flex;
   justify-content: center;
-  font-family: 'Rock Salt', cursive;
+  font-family: 'Lince';
   font-size: 30px;
   font-weight: 400;
   font-style: normal;
   letter-spacing: 35px;
   margin-right: -35px;
+  margin-bottom: 0;
 }
 
 .jumbotron_edit::before,
@@ -35,25 +48,38 @@
 .jumbotron_content_edit {
   position: relative;
   z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 1rem 2rem;
+  padding: 0 2rem;
 }
 
 @media (max-width: 576px) {
-  .jumbotron_content_edit h1 {
-    font-size: 1.5rem;
+  .jumbotron_edit,
+  .jumbotron_edit_home {
+    height: 60px;
   }
+
   .titulo_jumbo {
-    font-size: 2rem;
-    letter-spacing: 10px; /* Reduce esto drásticamente en móvil */
-    margin-right: -10px; /* Debe ser el negativo exacto del letter-spacing */
-    display: inline-block;
-    width: auto; /* No fuerces el 100% si hay márgenes */
+    font-size: 1.15rem;
+    letter-spacing: 6px;
+    margin-right: -1px;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
   }
   .jumbotron_content_edit {
-    padding: 1rem; /* Evita paddings laterales grandes */
+    height: 100%;
+    padding: 0 0.75rem;
     margin: 0;
     width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 }
 

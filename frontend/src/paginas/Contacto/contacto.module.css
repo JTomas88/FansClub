@@ -1,3 +1,13 @@
+.home {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.7)),
+    url('../../assets/Garra/portada_lince.jpg');
+  background-repeat: no-repeat; 
+  background-size: 1600px auto; 
+  background-position: center;
+  padding-bottom: 1rem;
+}
+
 .titulo {
   color: white;
   margin-top: 3%;

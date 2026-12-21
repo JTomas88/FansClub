@@ -28,15 +28,11 @@ export const Videos = () => {
         return () => window.removeEventListener("resize", comprobarEsMovil)
     }, [])
 
-
-
-
-
     return (
         <div className="container text-white mt-5">
 
             <div className={`titulo_movil ${styles.titulo} justify-content-center align-items-center d-flex mb-2`} >
-                TRANCE VIDEOS
+                VIDEOS LINCE
             </div>
 
             {/* Acceso para pantalla móvil */}
@@ -44,16 +40,17 @@ export const Videos = () => {
                 <div className={`container ${styles.vistaMovil}`}>
                     <div className="row" style={{ fontSize: "14px" }}>
                         <div className="col">
-                            <a className={styles.enlace} onClick={() => seleccionClick('https://www.youtube.com/embed/0qEnQmvJ_nY?si=TIC5jR2Y1AcAbOag')}> Creí que era eterno || </a>
-                            <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/oe53HQUuLOo?si=MfD7LBouYOhtTG22")}> Como un animal  <br></br> </a>
-                            <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/CQ6MuTnah64?si=sZimXX6BvR_TllmU")}> Tu fiel jodida mitad || </a>
-                            <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/XEE7iUa_UjQ?si=_1ofSyCUyIAm1wSz")}> Esto no es el cielo <br></br></a>
-                            <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/IFongdRgrF0?si=9pezlhz8JtAIJN2E")}> No se puede frenar || </a>
-                            <a className={styles.enlace} onClick={() => seleccionClick('https://www.youtube.com/embed/lFThDfOLfuw?si=UvrO6EztR7PP5rpd')}> Fuera (x3) <br></br></a>
-                            <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/nLTVNPHoeaQ?si=RydnWjv24We3tnBz")}> Cristales en mi mente ||</a>
-                            <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/duwFCGCozJM?si=_OBZCMzIVAHhfEbT")}> Un poco cabrón <br></br></a>
-                            <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/1oE3gFWVvUc?si=uov33rNB80BTl7A8")}> Tengo que soltar ||</a>
-                            <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/MvCpIp4_2XE?si=rMsVFcciiMfP6O3H")}> Siempre es lo mismo  </a>
+                            <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/SO7tO46Ks8o?si=2rqAmZbNYEwWLNv5")}> GARRRA || </a>
+                            <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/aKX6ZVh0Q1w?si=DvaEDFvz9igKhwED")}> LOCO || </a>
+                            <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/u7TkasvERbk?si=sI6OKuyhCxnxZkoh")}> AFILADO ||</a>
+                            <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/wObLGAZFY60?si=BHJVb56KJKEOvCoM")}> VALOR ||</a><br></br>
+                            <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/E1ROA8eN-GI?si=M6okKeFWzM9Kygav")}> X LOS SIGLOS DE LOS SIGLOS ||</a>
+                            <a className={styles.enlace} onClick={() => seleccionClick('https://www.youtube.com/embed/CYIZz6KwHHo?si=FHqezg9cbfU_ohyE')}> LINCE || </a><br></br>
+                            <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/rvU2LhKk388?si=OH2Y-WFsf6igmp6d")}> ESTO MATA A CUALQUIERA ||</a>
+                            <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/Q3tcqOFRUNQ?si=00zn0uuQZGXXIqPT")}> CEMENTO || </a><br></br>
+                            <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/q4CLMOUCP_o?si=TDFBzC0jKsU9xDcn")}> A.P.D.L.P. (con Alba Morena) || </a>
+                            <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/QIgv89FWmuU?si=PpITey5BqquBmws-")}> BENDICE </a><br></br>
+                            <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/JeWtUtL8IqM?si=SsGD7oCuUHQ_VbB5")}> VALÈNCIA (con La María) ||</a>
                         </div>
                     </div>
 
@@ -78,8 +75,8 @@ export const Videos = () => {
                     <div className="row d-flex align-items-center justify-content-center">
                         <div className="col-4 text-center" style={{ fontSize: "15px" }}>
                             <ul >
-                                <li> <a className={styles.enlace} onClick={() => seleccionClick('https://www.youtube.com/embed/0qEnQmvJ_nY?si=TIC5jR2Y1AcAbOag')}> Creí que era eterno </a></li>
-                                <li> <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/oe53HQUuLOo?si=MfD7LBouYOhtTG22")}> Como un animal </a></li>
+                                <li> <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/SO7tO46Ks8o?si=2rqAmZbNYEwWLNv5")}> GARRRA  </a></li>
+                                <li> <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/aKX6ZVh0Q1w?si=DvaEDFvz9igKhwED")}> LOCO </a></li>
 
                             </ul>
                         </div>
@@ -87,9 +84,9 @@ export const Videos = () => {
                     <div className="row d-flex align-items-center justify-content-center" style={{ fontSize: "15px" }}>
                         <div className="col-3">
                             <ul>
-                                <li> <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/CQ6MuTnah64?si=sZimXX6BvR_TllmU")}> Tu fiel jodida mitad </a></li>
-                                <li> <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/XEE7iUa_UjQ?si=_1ofSyCUyIAm1wSz")}> Esto no es el cielo </a></li>
-                                <li> <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/IFongdRgrF0?si=9pezlhz8JtAIJN2E")}> No se puede frenar </a></li>
+                                <li> <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/E1ROA8eN-GI?si=M6okKeFWzM9Kygav")}> X LOS SIGLOS DE LOS SIGLOS</a></li>
+                                <li> <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/u7TkasvERbk?si=sI6OKuyhCxnxZkoh")}> AFILADO</a></li>
+                                <li> <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/wObLGAZFY60?si=BHJVb56KJKEOvCoM")}> VALOR</a></li>
                             </ul>
                         </div>
 
@@ -109,9 +106,9 @@ export const Videos = () => {
 
                         <div className="col-3" >
                             <ul>
-                                <li> <a className={styles.enlace} onClick={() => seleccionClick('https://www.youtube.com/embed/lFThDfOLfuw?si=UvrO6EztR7PP5rpd')}> Fuera (x3) </a></li>
-                                <li> <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/nLTVNPHoeaQ?si=RydnWjv24We3tnBz")}> Cristales en mi mente</a></li>
-                                <li> <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/duwFCGCozJM?si=_OBZCMzIVAHhfEbT")}> Un poco cabrón </a></li>
+                                <li> <a className={styles.enlace} onClick={() => seleccionClick('https://www.youtube.com/embed/CYIZz6KwHHo?si=FHqezg9cbfU_ohyE')}> LINCE </a></li>
+                                <li> <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/rvU2LhKk388?si=OH2Y-WFsf6igmp6d")}> ESTO MATA A CUALQUIERA</a></li>
+                                <li> <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/q4CLMOUCP_o?si=TDFBzC0jKsU9xDcn")}> A.P.D.L.P. (con Alba Morena) </a></li>
                             </ul>
                         </div>
                     </div>
@@ -119,8 +116,9 @@ export const Videos = () => {
                     <div className="row d-flex align-items-center justify-content-center" style={{ fontSize: "15px" }}>
                         <div className="col-4 text-center">
                             <ul>
-                                <li> <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/1oE3gFWVvUc?si=uov33rNB80BTl7A8")}> Tengo que soltar </a></li>
-                                <li> <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/MvCpIp4_2XE?si=rMsVFcciiMfP6O3H")}> Siempre es lo mismo </a></li>
+                                <li> <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/JeWtUtL8IqM?si=SsGD7oCuUHQ_VbB5")}> VALÈNCIA (con La María)</a></li>
+                                <li> <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/Q3tcqOFRUNQ?si=00zn0uuQZGXXIqPT")}> CEMENTO </a></li>
+                                <li> <a className={styles.enlace} onClick={() => seleccionClick("https://www.youtube.com/embed/QIgv89FWmuU?si=PpITey5BqquBmws-")}> BENDICE </a></li>
                             </ul>
                         </div>
                     </div>

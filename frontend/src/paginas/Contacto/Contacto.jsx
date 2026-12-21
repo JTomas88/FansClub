@@ -85,7 +85,7 @@ export const Contacto = () => {
                 title="Contacto | Sienna Fans"
                 description="Puedes hacernos llegar tus sugerencias o cualquier consulta."
             />
-            <div className="bg-black mb-3">
+            <div className={styles.home}>
                 <Jumbotron imagenFondo={{ backgroundImage: `url(${Jumbo_contacto})`, backgroundPosition: 'center 26%' }} subtitulo={"Malditas alas que nos robaron"} referencia={'registro'} />
 
                 <div>

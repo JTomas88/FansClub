@@ -8,6 +8,28 @@ body {
   font-size: 20px;
 }
 
+.enlaceDestacado {
+  color: #ff6b6b;
+  text-decoration: underline;
+}
+.botonImagen {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.botonImagen:focus-visible {
+  outline: 2px solid #ff6b6b;
+  outline-offset: 4px;
+}
+
+.albumImage {
+  width: 400px;
+  height: 400px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
 .modal {
   display: flex;
   position: fixed;
@@ -29,6 +51,7 @@ body {
 }
 
 .close {
+  background-color: black;
   position: absolute;
   top: 20px;
   right: 30px;

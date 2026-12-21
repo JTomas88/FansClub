@@ -1,40 +1,18 @@
-.fondoContenido {
+.home {
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-    url('../../assets/Garra/garra_bg.png');
-  background-size: cover;
-  background-position: top;
-  background-attachment: fixed;
-  min-height: 100vh;
-  padding-bottom: 50px;
-  overflow-x: hidden;
-  width: 100%;
+    linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.7)),
+    url('../../assets/Garra/portada_lince2.jpeg');
+  background-repeat: no-repeat;
+  background-size: 1600px auto;
+  background-position: center;
+  padding-bottom: 1rem;
 }
 
-.video_container {
-  width: 90% !important; 
-  max-width: 1000px;
-  aspect-ratio: 16 / 9;
-  margin: 0 auto !important; 
-  display: block !important;
-  position: relative;
-  box-sizing: border-box;
-}
-
-.video_container iframe {
-  width: 100%;
-  height: 100%;
+.front_lince {
+  width: 500px;
+  max-width: 90vw;
+  height: auto;
   display: block;
-  border: none;
-  border-top-left-radius: 12px;
-  border-bottom-right-radius: 12px;
-}
-
-.adelanto_garra {
-  max-width: 375px;
-  border-radius: 12px;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
-  height: 660px;
 }
 
 :global(html),
@@ -42,20 +20,4 @@
   overflow-x: hidden !important;
   width: 100%;
   position: relative;
-}
-
-@media (max-width: 768px) {
-  .video_container {
-    width: 90%;
-    max-width: 90vw;
-  }
-  .adelanto_garra {
-    max-width: 300px;
-  }
-}
-
-@media (min-width: 769px) {
-  .video_container {
-    width: 100%;
-  }
 }

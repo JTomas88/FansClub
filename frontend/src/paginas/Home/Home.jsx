@@ -1,9 +1,11 @@
 import Seo from "../../componentes/Seo/Seo";
 import { Jumbotron } from "../../componentes/Jumbotron/Jumbotron";
-import imgJumbo from "../../assets/imagenes_jumbotron/JumboHome.png";
-import { CuentaAtras } from "../../componentes/CuentaAtras/CuentaAtras"
+import imgJumbo from "../../assets/imagenes_jumbotron/nuevo_jumbo1.jpeg";
+import { Videos } from "../../componentes/Videos/Videos";
+import { AgendaConciertos } from "../../componentes/AgendaConciertos/AgendaConciertos";
 import styles from "./home.module.css";
-import adelantogarra from "../../assets/Garra/01_adelanto_garra.mp4";
+import front_lince from "../../assets/Garra/portada_lince.jpg"
+
 
 export const Home = () => {
     return (
@@ -12,44 +14,33 @@ export const Home = () => {
                 title="Home | Sienna Fans"
                 description="Bienvenidx a la página de fans de Sienna."
             />
-
-            <div className={`bg-black ${styles.fondoContenido}`}>
-                <Jumbotron
-                    imagenFondo={{
-                        backgroundImage: `url(${imgJumbo})`,
-                        backgroundPosition: "center 10%",
-                    }}
-                    subtitulo={"Ya no se me para el tiempo"}
-                    referencia={"home"}
-                />
+            <main className={styles.home}>
                 <div>
-                    <div className="container pt-5">
-                        <CuentaAtras />
-                    </div>
+                    <Jumbotron
+                        imagenFondo={{
+                            backgroundImage: `url(${imgJumbo})`,
+                            backgroundPosition: "center 30%",
+                        }}
+                        referencia={"home"}
+                    />
+                    <section aria-labelledby="titulo-nuevo-album" className="d-flex justify-content-center mt-3">
+                        <div>
+                            <div>
+                                <h3 className="text-center"> Nuevo álbum:</h3>
+                                <h2 className="text-center" id="titulo-nuevo-album"> LINCE</h2>
+                            </div>
 
-                    <div className="text-center mb-3 mt-5">
-                        <h4>
-                            Videoclip Garra
-                        </h4>
-                    </div>
-                    <div className="w-100 mt-4" style={{ overflow: 'hidden' }}>
-                        <div className={styles.video_container}>
-                            <iframe
-                                src="https://www.youtube.com/embed/SO7tO46Ks8o?si=H25FIR7Izj1MuLl6"
-                                title="YouTube video player"
-                                allowFullScreen
-                            ></iframe>
+                            <img src={front_lince} alt="Portada del álbum Lince de Sienna" className={styles.front_lince}></img>
                         </div>
-                    </div>
-                    <div className="d-flex justify-content-center mt-5">
-                        <video
-                            src={adelantogarra}
-                            controls
-                            className={`${styles.adelanto_garra}`}
-                        />
-                    </div>
+                    </section>
+                    <section aria-label="Agenda de conciertos" className="mt-5" >
+                        <AgendaConciertos />
+                    </section>
+                    <section aria-label="Videos Album Lince" className="mt-3">
+                        <Videos />
+                    </section>
                 </div>
-            </div>
+            </main>
         </>
     );
 };

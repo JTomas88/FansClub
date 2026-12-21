@@ -1,6 +1,6 @@
 @font-face {
-  font-family: "Trance";
-  src: url("../../assets/whoaskssatan.ttf");
+  font-family: "Lince";
+  src: url("../../assets/Fuentes/PlayfairDisplaySC-Regular.ttf");
   font-weight: bold;
   font-style: normal;
 }
@@ -15,8 +15,8 @@
 }
 
 .titulo {
-  font-family: "Trance";
-  font-size: 60px;
+  font-family: "Lince";
+  font-size: 50px;
   color: white;
   text-align: center;
   margin-top: 5%;
