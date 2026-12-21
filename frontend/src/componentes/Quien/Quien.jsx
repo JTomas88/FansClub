@@ -6,7 +6,6 @@ import tiempos2 from "../../assets/criticas_discos/2tiemposdeimpacto2.png";
 import melancolic1 from "../../assets/criticas_discos/3melancolic-ok.png";
 import melancolic2 from "../../assets/criticas_discos/3melancolic2.png";
 import trance1 from "../../assets/criticas_discos/3trance.png";
-import trance2 from "../../assets/criticas_discos/3trance2.png";
 import lince1 from "../../assets/criticas_discos/4LInce.png";
 
 
@@ -43,18 +42,18 @@ export const Quien = () => {
 
     return (
         <>
-            <div className="container justify-content-center align-items-center text-center">
-                <div className={`titulo_movil ${styles.titulo}`}>
-                    <h1 className={`fw-bold ${styles.titulo}`}>BIOGRAFÍA Y CRITICAS</h1>
-                </div>
+            <div className="container text-center">
+                <h1 className="titulo">
+                    BIOGRAFÍA Y CRÍTICAS
+                </h1>
             </div>
-            <main className=" bg-black text-white">
-                <div className="container p-3" style={{ fontSize: "18px", textAlign: "left" }}>
+            <main className={styles.contenido}>
+                <div className="container p-3">
 
                     {/* Inicios */}
-                    <section aria-labelledby="titulo-inicios">
-                        <h2 id="titulo-inicios" className="visually-hidden">
-                            Inicios de Sienna
+                    <section aria-labelledby="titulo-inicios" className="mb-5">
+                        <h2 id="titulo-inicios">
+                            Inicios en la música
                         </h2>
                         <p >
                             Ya desde pequeño Álex (29/04/92) mostraba sus inquietudes musicales.<br />
@@ -63,14 +62,14 @@ export const Quien = () => {
                         </p>
                     </section>
 
-                    <br />
+
                     {/* Trágico y fugaz */}
-                    <section>
-                        <h2 id="titulo-tragico" className="h4 text-white">
+                    <section aria-labelledby="titulo-tragico">
+                        <h2 id="titulo-tragico">
                             2017 · Trágico y fugaz
                         </h2>
 
-                        <p style={{ textAlign: 'justify' }}>
+                        <p>
                             En 2017 da el gran salto musical, lanzando su primer álbum{" "}
                             <span className={styles.enlaceDestacado}>"Trágico y fugaz"</span>, con buen
                             recibimiento por parte de la crítica y público. Dentro de sus 10 temas
@@ -90,7 +89,7 @@ export const Quien = () => {
                                 }
                             >
                                 <img src={tragico}
-                                    className={styles.albumImage}
+                                    className={styles.álbumImage}
                                     alt="Crítica de Los 40 Principales del álbum Trágico y fugaz"
                                 >
                                 </img>
@@ -100,12 +99,12 @@ export const Quien = () => {
                     </section>
 
                     {/* Tiempos de impacto */}
-                    <section>
-                        <h2 id="titulo-tiempos" className="h4 text-white">
+                    <section aria-labelledby="titulo-tiempos">
+                        <h2 id="titulo-tiempos" >
                             2020 · Tiempos de impacto
                         </h2>
 
-                        <p style={{ textAlign: 'justify' }}>
+                        <p>
                             En 2020 lanza su nuevo disco,{" "}
                             <a href="https://www.siennaoficial.com/producto/disco-tiempos-de-impacto/?v=04c19fa1e772"
                                 target="_blank"
@@ -122,18 +121,18 @@ export const Quien = () => {
                             Destacan grandes temas como "El simulacro", "Una presa que atacar" o "La cabeza y el juicio."
                             La presentación se ve truncada por la pandemia, y Sienna empieza a girar cuando se van abriendo espacios cosechando, a pesar de las circunstancias, grandes éxitos.
                         </p>
-                        <div className="d-flex align-items-center justify-content-center">
+                        <div className="d-flex align-items-center justify-content-center flex-wrap gap-3">
                             <button
                                 type="button"
                                 className={styles.botonImagen}
-                                aria-label="Ampliar crítica de Cadena Ser del album Tiempos de Impacto"
+                                aria-label="Ampliar crítica de Cadena Ser del álbum Tiempos de Impacto"
                                 onClick={() =>
-                                    openModal(tiempos1, "Crítica de Cadena Ser del album Tiempos de Impacto")
+                                    openModal(tiempos1, "Crítica de Cadena Ser del álbum Tiempos de Impacto")
                                 }
                             >
                                 <img src={tiempos1}
-                                    className={styles.albumImage}
-                                    alt="Crítica de Cadena Ser del album Tiempos de Impacto"
+                                    className={styles.álbumImage}
+                                    alt="Crítica de Cadena Ser del álbum Tiempos de Impacto"
                                 >
                                 </img>
                             </button>
@@ -142,14 +141,14 @@ export const Quien = () => {
                             <button
                                 type="button"
                                 className={styles.botonImagen}
-                                aria-label="Ampliar crítica de Música Zero del album Tiempos de Impacto"
+                                aria-label="Ampliar crítica de Música Zero del álbum Tiempos de Impacto"
                                 onClick={() =>
-                                    openModal(tiempos2, "Crítica de Música Zero del album Tiempos de Impacto")
+                                    openModal(tiempos2, "Crítica de Música Zero del álbum Tiempos de Impacto")
                                 }
                             >
                                 <img src={tiempos2}
-                                    className={styles.albumImage}
-                                    alt="Crítica de Música Zero del album Tiempos de Impacto"
+                                    className={styles.álbumImage}
+                                    alt="Crítica de Música Zero del álbum Tiempos de Impacto"
                                 >
                                 </img>
                             </button>
@@ -157,14 +156,14 @@ export const Quien = () => {
                     </section>
 
                     {/* Melancolic */}
-                    <section>
-                        <h2 id="titulo-tragico" className="h4 text-white">
+                    <section aria-labelledby="titulo-Melancolic">
+                        <h2 id="titulo-Melancolic" >
                             2021 · Melancolic
                         </h2>
 
-                        <p style={{ textAlign: 'justify' }}>
+                        <p>
                             En 2021 lanza {" "}
-                            <a href="https://www.siennaoficial.com/producto/album-melancolic/?v=04c19fa1e772"
+                            <a href="https://www.siennaoficial.com/producto/álbum-melancolic/?v=04c19fa1e772"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className={styles.enlaceDestacado}
@@ -176,21 +175,21 @@ export const Quien = () => {
                                 </span>
                             </a>
                             , un EP con 6 canciones donde se adentra en nuevos sonidos con los que recorre sentimientos "melancólicos",
-                            con el transfondo importante de la salud mental. Destaca "Se me para el tiempo", "Quiero que aparezcas aquí" o "Cómo has podido".
+                            con el trasfondo importante de la salud mental. Destaca "Se me para el tiempo", "Quiero que aparezcas aquí" o "Cómo has podido".
                         </p>
 
-                        <div className="d-flex align-items-center justify-content-center">
+                        <div className="d-flex align-items-center justify-content-center flex-wrap gap-3">
                             <button
                                 type="button"
                                 className={styles.botonImagen}
-                                aria-label="Ampliar crítica de Cadena Ser del album Melancolic"
+                                aria-label="Ampliar crítica de Cadena Ser del álbum Melancolic"
                                 onClick={() =>
-                                    openModal(melancolic1, "Crítica de Cadena Ser del album Melancolic")
+                                    openModal(melancolic1, "Crítica de Cadena Ser del álbum Melancolic")
                                 }
                             >
                                 <img src={melancolic1}
-                                    className={styles.albumImage}
-                                    alt="Crítica de Cadena Ser del album Melancolic"
+                                    className={styles.álbumImage}
+                                    alt="Crítica de Cadena Ser del álbum Melancolic"
                                 >
                                 </img>
                             </button>
@@ -199,14 +198,14 @@ export const Quien = () => {
                             <button
                                 type="button"
                                 className={styles.botonImagen}
-                                aria-label="Ampliar crítica de CrazyMinds del album Melancolic"
+                                aria-label="Ampliar crítica de CrazyMinds del álbum Melancolic"
                                 onClick={() =>
-                                    openModal(melancolic2, "Crítica de CrazyMinds del album Melancolic")
+                                    openModal(melancolic2, "Crítica de CrazyMinds del álbum Melancolic")
                                 }
                             >
                                 <img src={melancolic2}
-                                    className={styles.albumImage}
-                                    alt="Crítica de CrazyMinds del album Melancolic"
+                                    className={styles.álbumImage}
+                                    alt="Crítica de CrazyMinds del álbum Melancolic"
                                 >
                                 </img>
                             </button>
@@ -214,12 +213,12 @@ export const Quien = () => {
                     </section>
 
                     {/* Trance */}
-                    <section>
-                        <h2 id="titulo-trance" className="h4 text-white">
+                    <section aria-labelledby="titulo-trance">
+                        <h2 id="titulo-trance" >
                             2024 · Trance
                         </h2>
 
-                        <p style={{ textAlign: 'justify' }}>
+                        <p>
                             En 2024 nos sorprende con {" "}
                             <a href="https://www.siennaoficial.com/producto/vinilo-trance/?v=04c19fa1e772"
                                 target="_blank"
@@ -236,18 +235,18 @@ export const Quien = () => {
                             dando importancia en sus sonidos a los synths. Destacan "Fuera(x3)", "Creí que era eterno" o "Como un animal."
                         </p>
 
-                        <div className="d-flex align-items-center justify-content-center">
+                        <div className="d-flex align-items-center justify-content-center flex-wrap gap-3">
                             <button
                                 type="button"
                                 className={styles.botonImagen}
-                                aria-label="Ampliar crítica de El Mundo de Tulsa del album Trance"
+                                aria-label="Ampliar crítica de El Mundo de Tulsa del álbum Trance"
                                 onClick={() =>
-                                    openModal(trance1, "Crítica de El Mundo de Tulsa del album Trance")
+                                    openModal(trance1, "Crítica de El Mundo de Tulsa del álbum Trance")
                                 }
                             >
                                 <img src={trance1}
-                                    className={styles.albumImage}
-                                    alt="Crítica de El Mundo de Tulsa del album Trance"
+                                    className={styles.álbumImage}
+                                    alt="Crítica de El Mundo de Tulsa del álbum Trance"
                                 >
                                 </img>
                             </button>
@@ -255,12 +254,12 @@ export const Quien = () => {
                     </section>
 
                     {/* Lince */}
-                    <section>
-                        <h2 id="titulo-lince" className="h4 text-white">
+                    <section aria-labelledby="titulo-lince" >
+                        <h2 id="titulo-lince" >
                             2026 · Lince
                         </h2>
 
-                        <p style={{ textAlign: 'justify' }}>
+                        <p>
                             En 2026 presenta {" "}
                             <a href="https://universalmusiconline.es/products/sienna-lince-vinilo-color-blanco?pr_prod_strat=similar&pr_rec_id=405862e44&pr_rec_pid=10838707339603&pr_ref_pid=10838714253651&pr_seq=uniform"
                                 target="_blank"
@@ -275,21 +274,21 @@ export const Quien = () => {
                             </a>
                             , una nueva etapa discográfica de la mano de Universal Music
                             que amplía el universo sonoro del proyecto con un enfoque más maduro y
-                            directo, consolidando su evolución tras Trance
+                            directo, consolidando su evolución tras Trance.
                         </p>
 
-                        <div className="d-flex align-items-center justify-content-center">
+                        <div className="d-flex align-items-center justify-content-center flex-wrap gap-3">
                             <button
                                 type="button"
                                 className={styles.botonImagen}
-                                aria-label="Ampliar rítica de 100 Pop Español del album Lince"
+                                aria-label="Ampliar crítica de 100 Pop Español del álbum Lince"
                                 onClick={() =>
-                                    openModal(lince1, "Crítica de 100 Pop Español del album Lince")
+                                    openModal(lince1, "Crítica de 100 Pop Español del álbum Lince")
                                 }
                             >
                                 <img src={lince1}
-                                    className={styles.albumImage}
-                                    alt="Crítica de 100 Pop Español del album Lince"
+                                    className={styles.álbumImage}
+                                    alt="Crítica de 100 Pop Español del álbum Lince"
                                 >
                                 </img>
                             </button>
@@ -312,8 +311,7 @@ export const Quien = () => {
                                 aria-label="Cerrar imagen ampliada"
                                 onClick={closeModal}
                             >
-                                &times;
-
+                                <span aria-hidden="true">&times;</span>
                             </button>
 
                             <img src={modalImagen.src}

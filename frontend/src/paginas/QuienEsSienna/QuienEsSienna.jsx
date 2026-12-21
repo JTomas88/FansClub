@@ -3,7 +3,7 @@ import { Quien } from "../../componentes/Quien/Quien";
 import { Jumbotron } from "../../componentes/Jumbotron/Jumbotron";
 import { TimelineComponent } from "../../componentes/Timeline/Timeline";
 import styles from "../QuienEsSienna/quienessienna.module.css"
-import img from "../../assets/imagenes_jumbotron/Jumbotron_Quien.png";
+import img from "../../assets/imagenes_jumbotron/jumbo_lince1.jpeg";
 
 export const QuienEsSienna = () => {
   return (
@@ -12,23 +12,26 @@ export const QuienEsSienna = () => {
         <Jumbotron
           imagenFondo={{
             backgroundImage: `url(${img})`,
-            backgroundPosition: "center 50%",
+            backgroundPosition: "center 68%",
           }}
-          subtitulo={"Y sin embargo, solo te noto a ti"}
-          referencia={"home"}
-        ></Jumbotron>
+          subtitulo="...ya no puedo hacer como si no existieras"
+          referencia={"quien"}
+        />
       </div>
+      {/* Sección biografía */}
       <div>
         <Quien />
       </div>
 
-      <div>
-        <div className={`titulo_movil ${styles.titulo}`}>
-          {" "}
-          UNA CARRERA IMPARABLE !
+      {/* Sección timeline */}
+      <section aria-labelledby="Timeline-discografía-Sienna" >
+        <div className="container text-center">
+          <h2 className="titulo" id="Timeline-discografía-Sienna">
+            UNA CARRERA IMPARABLE
+          </h2>
         </div>
         <TimelineComponent />
-      </div>
+      </section>
     </div>
   );
 }

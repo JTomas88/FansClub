@@ -1,5 +1,30 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display+SC:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap');
 
+@font-face {
+  font-family: 'Lince-texto';
+  src: url('../src/assets/Fuentes/CormorantGaramond-VariableFont_wght.ttf')
+    format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lince-titulos';
+  src: url('../src/assets/Fuentes/PlayfairDisplaySC-Black.ttf')
+    format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.titulo {
+  font-family: 'Lince', serif;
+  font-weight: 900;
+  margin-top: 3%;
+  margin-bottom: 3%;
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -35,7 +60,7 @@ p {
 }
 
 App-content {
-  flex: 1; /* Permite que el contenido principal se expanda */
+  flex: 1;
   display: flex;
   flex-direction: column;
 }
@@ -54,16 +79,21 @@ footer {
   width: 100%;
 }
 .footer-content {
-  margin-top: auto; /* Empuja el footer hacia abajo */
+  margin-top: auto;
+}
+
+@media (max-width: 1024px) {
+  .titulo {
+    font-size: 28px;
+  }
 }
 
 @media (max-width: 768px) {
-  .titulo_movil {
-    font-size: 36px !important;
-    color: white !important;
-  }
-
   h4 {
     font-size: 23px !important;
+  }
+
+  .titulo {
+    font-size: 24px;
   }
 }

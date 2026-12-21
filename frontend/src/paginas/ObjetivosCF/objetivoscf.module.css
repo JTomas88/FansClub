@@ -1,85 +1,66 @@
 .objetivoscf {
   background-color: black;
+  text-align: center;
+  color: white;
+  font-family: 'Lince-texto', serif;
+  font-size: 20px;
 }
 
 .titulo {
-  color: white;
-  margin-top: 3%;
-  margin-bottom: 3%;
-}
-
-.quienes_somos {
-  font-size: 16px;
-  display: flex;
-  text-align: justify;
-  justify-content: center;
+  margin: 2.25rem 0;
 }
 
 .columna {
-  margin-top: 15px;
+  margin-top: 1rem;
 }
 
 .que_haremos,
 .entre_todos {
   display: flex;
-  justify-content: center;
-  text-align: justify;
-  color: white;
+  flex-direction: column;
+  align-items: center;
+  text-align: left;
 }
 
 .que_haremos ul,
 .entre_todos ul {
-  list-style: none; /* Elimina los bullets predeterminados */
-  padding-left: 0; /* Elimina el padding izquierdo */
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .que_haremos ul li,
 .entre_todos ul li {
-  position: relative;
-  padding-left: 30px;
-  margin-bottom: 10px;
-  font-size: 16px;
+  margin-bottom: 0.65rem;
+  font-size: 1rem;
 }
 
 .decorador {
   background-image: url('../../assets/-Pendientes-/favicon2.png');
   background-repeat: no-repeat;
   background-size: 16px 16px;
-  background-position: left center;
-  padding-left: 25px;
+  background-position: left 0.25rem;
+  padding-left: 1.75rem;
 }
 
 /* Estilos para dispositivos móviles */
-/* Estilos para dispositivos móviles */
 @media (max-width: 768px) {
-  .row {
-    display: flex;
-    flex-direction: row;
-  }
-
-  .columna {
-    width: 100% !important;
-    flex: 0 0 100%;
-    max-width: 100% !important;
-    margin-bottom: 15px;
+  .objetivoscf {
+    font-size: 1rem;
   }
 
   .que_haremos,
   .entre_todos {
-    text-align: justify;
-    margin: 0 15px;
+    padding: 0 0.5rem;
   }
 
   .titulo {
-    font-size: 30px;
-    margin-bottom: 3%;
-    margin-top: 3%;
+    font-size: 1.5rem;
+    margin: 1.5rem 0;
   }
 
   .que_haremos ul li,
   .entre_todos ul li {
-    padding-left: 30px;
-    margin-bottom: 10px;
-    font-size: 14px;
+    font-size: 0.92rem;
   }
 }

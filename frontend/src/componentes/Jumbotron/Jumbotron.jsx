@@ -3,45 +3,46 @@ import styles from "./jumbotron.module.css";
 
 export const Jumbotron = ({
     imagenFondo,
-    titulo = "-- SIENNA --",
+    titulo,
     subtitulo,
     referencia,
 }) => {
     const esHome = referencia === "home";
-    const varianteClass = esHome
-        ? styles.jumbotron_edit_home
-        : styles.jumbotron_edit_default;
+    const clasesPorReferencia = {
+        quien: "container d-flex flex-column align-items-end text-center",
+        objetivos: "container d-flex flex-column align-items-start  text-center"
+    }
+    const clasesContenedor = clasesPorReferencia[referencia] ?? "container";
 
     return (
         <div
-            aria-hidden="true"
-            className={`${styles.jumbotron_base} ${varianteClass || ""}`}
+            className={`${styles.jumbotron_edit_home}`}
             style={{
                 backgroundRepeat: "no-repeat",
                 backgroundSize: "cover",
                 ...imagenFondo,
             }}
         >
-            <div className={`jumbotron-content ${styles.jumbotron_content_edit}`}>
-                <div
-                    className={`container d-flex flex-column ${esHome
-                        ? "align-items-center justify-content-center text-center"
-                        : "align-items-start justify-content-end"
-                        }`}
-                >
-                    <p
-                        className={`display-1 fw-bold ${styles.titulo_jumbo} ${esHome ? styles.titulo_home_centrado : ""
-                            }`}
+            <div className={`${styles.jumbotron_content_edit}`}>
+                {esHome ?
+                    (<div
+                        className={esHome ? "container d-flex flex-column align-items-center justify-content-center text-center" : ""}
                     >
-                        {titulo}
-                    </p>
+                        <h1 className={`${styles.titulo_jumbo}`}>
+                            {titulo}
+                        </h1>
+                    </div>)
+                    :
+                    (<div className={clasesContenedor}>
+                        {subtitulo && (
+                            <div className={styles.subtitulo_jumbo}>
+                                <p>{subtitulo}</p>
+                            </div>
+                        )}
+                    </div>
+                    )
 
-                    {!esHome && subtitulo && (
-                        <p className={`lead ${styles.subtitulo_jumbo}`}>
-                            {subtitulo}
-                        </p>
-                    )}
-                </div>
+                }
             </div>
         </div>
     );

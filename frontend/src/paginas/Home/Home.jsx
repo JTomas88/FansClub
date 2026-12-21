@@ -17,6 +17,7 @@ export const Home = () => {
             <main className={styles.home}>
                 <div>
                     <Jumbotron
+                        titulo="-- SIENNA --"
                         imagenFondo={{
                             backgroundImage: `url(${imgJumbo})`,
                             backgroundPosition: "center 30%",
