@@ -3,13 +3,8 @@ import styles from "./links.module.css"
 import jumbo_links from "../../assets/imagenes_jumbotron/jumbo_lince3.jpeg"
 import { FaInstagram } from "react-icons/fa";
 import { TbTriangleInverted } from "react-icons/tb";
-import { FaXTwitter } from "react-icons/fa6";
-import { FaFacebook } from "react-icons/fa";
-import { FaYoutube } from "react-icons/fa";
-import { FaTiktok } from "react-icons/fa";
-import { FaSpotify } from "react-icons/fa";
-import { FaTelegram } from "react-icons/fa";
-import { FaSquareWhatsapp } from "react-icons/fa6";
+import { FaXTwitter, FaSquareWhatsapp } from "react-icons/fa6";
+import { FaFacebook, FaYoutube, FaTiktok, FaSpotify } from "react-icons/fa";
 import Seo from "../../componentes/Seo/Seo";
 
 
