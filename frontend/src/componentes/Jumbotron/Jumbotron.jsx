@@ -10,7 +10,8 @@ export const Jumbotron = ({
     const esHome = referencia === "home";
     const clasesPorReferencia = {
         quien: "container d-flex flex-column align-items-end text-center",
-        objetivos: "container d-flex flex-column align-items-start  text-center"
+        objetivos: "container d-flex flex-column align-items-start  text-center",
+        links: "container d-flex flex-column align-items-start  text-center"
     }
     const clasesContenedor = clasesPorReferencia[referencia] ?? "container";
 

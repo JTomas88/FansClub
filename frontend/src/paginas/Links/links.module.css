@@ -1,16 +1,15 @@
 .titulo {
-  font-family: 'Rock Salt', cursive;
+  background-color: black;
+  text-align: center;
   color: white;
-  margin-top: 3%;
-  margin-bottom: 3%;
-  color: white;
-  letter-spacing: 3px;
+  font-family: 'Lince-texto', serif;
+  font-size: 20px;
 }
 
 @media (max-width: 768px) {
-  .titulo {
+  /* .titulo {
     font-size: 30px;
     margin-top: 3%;
     margin-bottom: 3%;
-  }
+  } */
 }
