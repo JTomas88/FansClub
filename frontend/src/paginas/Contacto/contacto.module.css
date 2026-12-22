@@ -1,25 +1,22 @@
-.home {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.7)),
-    url('../../assets/Garra/portada_lince.jpg');
-  background-repeat: no-repeat; 
-  background-size: 1600px auto; 
-  background-position: center;
-  padding-bottom: 1rem;
-}
-
-.titulo {
-  color: white;
-  margin-top: 3%;
-  margin-bottom: 3%;
-}
-
-.labels {
-  font-size: 16px !important;
-  color: white;
+.titulo_contacto {
+  font-family: 'Lince', serif;
+  font-weight: 900;
+  margin-top: 1%;
+  margin-bottom: 1%;
 }
 
 .botonEnviar {
+  font-family: 'Lince-texto', serif;
+  font-size: 1.2rem;
   background-color: white !important;
-  font-size: 16px !important;
+  color: #111111 !important;
+}
+
+.botonEnviar:disabled,
+.botonEnviar.disabled {
+  background-color: #3a3a3a !important;
+  color: #d0d0d0 !important;
+  border-color: #3a3a3a !important;
+  opacity: 1 !important;
+  cursor: not-allowed;
 }

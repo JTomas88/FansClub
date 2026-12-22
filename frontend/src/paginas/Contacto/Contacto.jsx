@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Context } from "../../store/AppContext";
 import styles from "../Contacto/contacto.module.css"
 import { Jumbotron } from "../../componentes/Jumbotron/Jumbotron";
-import Jumbo_contacto from "../../assets/imagenes_jumbotron/Jumbo_contacto.png"
+import Jumbo_contacto from "../../assets/imagenes_jumbotron/jumbo_lince4.jpeg"
 import Seo from "../../componentes/Seo/Seo";
 
 
@@ -71,12 +71,11 @@ export const Contacto = () => {
     }
 
     const checkeado = async () => {
-        if (aceptado) {
+        const nuevoEstado = !aceptado;
+        setAceptado(nuevoEstado);
+        if (!nuevoEstado) {
             alert("Debes aceptar la política de datos")
-        } else {
-            setAceptado(true)
         }
-
     }
 
     return (
@@ -84,24 +83,29 @@ export const Contacto = () => {
             <Seo
                 title="Contacto | Sienna Fans"
                 description="Puedes hacernos llegar tus sugerencias o cualquier consulta."
+
             />
-            <div className={styles.home}>
-                <Jumbotron imagenFondo={{ backgroundImage: `url(${Jumbo_contacto})`, backgroundPosition: 'center 26%' }} subtitulo={"Malditas alas que nos robaron"} referencia={'registro'} />
+            <Jumbotron
+                imagenFondo={{
+                    backgroundImage: `url(${Jumbo_contacto})`,
+                    backgroundPosition: "center 25%",
+                }}
+                subtitulo={"si todo estaba escrito, elijo yo el camino"}
+                referencia={"contacto"}
+            ></Jumbotron>
 
-                <div>
-                    <div className="d-flex justify-content-center align-items-center">
-                        <h4 className={`fw-bold ${styles.titulo}`}>CONTACTO</h4>
-                    </div>
+            <main className="container">
+                <div className="d-flex flex-column justify-content-center align-items-center">
+                    <h1 className={`${styles.titulo_contacto}`}>
+                        FORMULARIO DE CONTACTO
+                    </h1>
+                    <p>Puedes hacernos llegar tus sugerencias completando los siguientes datos</p>
                 </div>
-                <div className="container">
-                    <p style={{ fontSize: '16px' }}>Puedes hacernos llegar tus sugerencias completando los siguientes datos</p>
-                </div>
-
                 <form className="container" onSubmit={(evento) => enviarDatos(evento, nombre, email, asunto, mensaje)}  >
                     <div className="row">
                         <div className="col">
                             <div className="mb-3">
-                                <label htmlFor="nombre" className={`form-label fs-5 ${styles.labels}`} style={{ color: 'white', fontSize: '16px' }}>Nombre</label>
+                                <label htmlFor="nombre" className="form-label">Nombre</label>
                                 <input type="text" className="form-control" id="nombre" placeholder="Escribe tu nombre" value={nombre} onChange={(e) => setNombre(e.target.value)} />
                             </div>
                         </div>
@@ -126,24 +130,37 @@ export const Contacto = () => {
                     </div>
 
                     <div className="mb-3 text-center">
-                        <input type="checkbox" className="form-check-input me-2" id="CheckPrivacidad" onClick={() => checkeado()} checked={aceptado} />
-                        <label className="form-check-label" style={{ color: 'white', fontSize: '16px' }}>
-                            <span className={`fs-5 ${styles.labels}`} >Acepto la política de privacidad de datos</span>
+                        <input type="checkbox"
+                            className="form-check-input me-2"
+                            id="CheckPrivacidad"
+                            onChange={checkeado}
+                            checked={aceptado} />
+                        <label htmlFor="CheckPrivacidad"
+                            className="form-check-label"
+                            style={{ color: 'white', fontSize: '16px' }}>
+                            <span className={`fs-5 ${styles.labels}`} >
+                                Acepto la política de privacidad de datos
+                            </span>
                         </label>
                     </div>
-                    {aceptado ? (
-                        <div className="text-center">
-                            <button type="submit" className={`${styles.botonEnviar} btn fs-5`} >Enviar</button>
-                        </div>
-
-                    ) : (
-                        <div className="text-center">
-                            <button type="submit" disabled className={`${styles.botonEnviar} btn fs-5`} >Enviar</button>
-                        </div>
-                    )
-                    }
+                    <div className="text-center">
+                        <button
+                            type="submit"
+                            disabled={!aceptado}
+                            className={`${styles.botonEnviar} btn`}
+                        >
+                            Enviar
+                        </button>
+                    </div>
                 </form >
-            </div >
+
+            </main>
+
+
+
+
+
+
         </>
     )
 }

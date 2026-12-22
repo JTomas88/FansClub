@@ -25,6 +25,29 @@
   margin-bottom: 3%;
 }
 
+p {
+  font-family: 'Lince-texto', serif;
+  color: white;
+  font-size: 1.25rem;
+}
+
+label,
+.form-label,
+.form-check-label {
+  font-family: 'Lince-texto', serif;
+  color: white;
+}
+
+input::placeholder,
+textarea::placeholder {
+  font-family: 'Lince-texto', serif;
+}
+
+button {
+  font-family: 'Lince-texto', serif;
+  font-size: 10px;
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -48,10 +71,6 @@ h4 {
   font-family: 'Rock Salt', cursive;
   font-size: 20px;
   letter-spacing: 3px;
-}
-
-p {
-  color: white;
 }
 
 .botones {
