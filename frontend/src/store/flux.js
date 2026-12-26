@@ -9,8 +9,8 @@ const supabase = createClient(supabaseUrl, supabaseAnonKey);
 const getState = ({ getStore, getActions, setStore }) => {
     return {
         store: {
-            backendUrl: 'https://fansclub.onrender.com',
-            //backendUrl: 'http://127.0.0.1:5000',
+            //backendUrl: 'https://fansclub.onrender.com',
+            backendUrl: 'http://127.0.0.1:5000',
 
             error: null,
 

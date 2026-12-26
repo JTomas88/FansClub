@@ -22,6 +22,7 @@ import cloudinary.uploader
 import json
 import secrets
 import smtplib
+import traceback
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 
@@ -824,37 +825,43 @@ def mostrarImagenesCarpeta(nombreCarpeta):
 
 @app.route('/send-email', methods=['POST'])
 def send_email():
-    data = request.get_json()
-    nombre = data.get('nombre')
-    print('Nombre ', nombre)
-    email = data.get('email')
-    asunto = data.get('asunto')
-    mensaje = data.get('mensaje')
+    data = request.get_json(silent=True) or {}
+    nombre = (data.get('nombre') or '').strip()
+    email = (data.get('email') or '').strip()
+    asunto = (data.get('asunto') or '').strip()
+    mensaje = (data.get('mensaje') or '').strip()
     print('email ', email)
 
     # Configuración del servidor de correo
     SMTP_SERVER = "smtp.gmail.com"
     SMTP_PORT = 587
-    EMAIL_USER =  os.getenv("SENDER_EMAIL")
-    EMAIL_PASS =  os.getenv("SENDER_PASSWORD")
+    EMAIL_USER = (os.getenv("SENDER_EMAIL") or "").strip()
+    EMAIL_PASS = (os.getenv("SENDER_PASSWORD") or "").replace(" ", "").strip()
+
+
+    if not EMAIL_USER or not EMAIL_PASS:
+        return jsonify({"error": "Faltan SENDER_EMAIL o SENDER_PASSWORD en el entorno"}), 500
+    
     try:
             # Crea el mensaje de correo
             msg = MIMEMultipart()
             msg["From"] = EMAIL_USER
             msg["To"] = EMAIL_USER
+            msg["Reply-To"] = email
             msg["Subject"] = f"{asunto} - {nombre}"
             body = f"De: {nombre}\nCorreo: {email}\n\n{mensaje}"
-            msg.attach(MIMEText(body, "plain"))
+            msg.attach(MIMEText(body, "plain", "utf-8"))
 
-            # Conecta al servidor SMTP y envía el correo
-            server = smtplib.SMTP(SMTP_SERVER, SMTP_PORT)
-            server.starttls()
-            server.login(EMAIL_USER, EMAIL_PASS)
-            server.sendmail(EMAIL_USER, EMAIL_USER, msg.as_string())
-            server.quit()
+            with smtplib.SMTP(SMTP_SERVER, SMTP_PORT, timeout=15) as server:
+                server.ehlo()
+                server.starttls()
+                server.ehlo()
+                server.login(EMAIL_USER, EMAIL_PASS)
+                server.sendmail(EMAIL_USER, [EMAIL_USER], msg.as_string())
 
             return jsonify({"message": "Correo enviado con éxito"}), 200
     except Exception as e:
+            traceback.print_exc()
             return jsonify({"error": str(e)}), 500
 
 
