@@ -1,117 +1,184 @@
-import { useContext, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import styles from "../FormRegistro/formregistroinicial.module.css";
-import { Context } from "../../store/AppContext";
+import { useContext, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import styles from '../FormInicioSesion/forminiciosesion.module.css';
+import { Context } from '../../store/AppContext';
+import Seo from '../../componentes/Seo/Seo';
+
+const STORAGE_EMAIL_KEY = 'sienna_login_email';
 
 export const FormInicioSesion = () => {
-    const { actions } = useContext(Context);
-    const navigate = useNavigate();
-    const [error, setError] = useState('');
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [checkActivo, setCheckActivo] = useState(false)
+  const { actions } = useContext(Context);
+  const navigate = useNavigate();
 
+  const [error, setError] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [checkActivo, setCheckActivo] = useState(false);
+  const [enviando, setEnviando] = useState(false);
 
-    useEffect(() => {
-        actions.obtenerTodosLosUsuarios();
-    }, [])
-
-
-    const login = async (event, email, password) => {
-        event.preventDefault();
-        if (!email || !password) {
-            setError("Por favor, complete todos los datos requeridos");
-            return;
-        }
-
-
-
-        try {
-            const datoUsuario = await actions.login(email, password);
-            setError('')
-
-            if (datoUsuario.rol && datoUsuario.email === email) {
-                if (datoUsuario.token && datoUsuario.rol === "usuario") {
-                    navigate('/')
-                } else if (datoUsuario.token && datoUsuario.rol === "admin") {
-                    navigate('/admin')
-                }
-            } else {
-                setError("Los datos ingresados no coinciden con los de un usuario registrado")
-            }
-
-
-
-        } catch (error) {
-            setError("Error al acceder")
-        }
-
+  // Recupera el correo guardado al montar el componente para marcar "Recordar mi correo"
+  useEffect(() => {
+    try {
+      const emailGuardado = localStorage.getItem(STORAGE_EMAIL_KEY);
+      if (emailGuardado) {
+        setEmail(emailGuardado);
+        setCheckActivo(true);
+      }
+    } catch {
+      localStorage.removeItem(STORAGE_EMAIL_KEY);
     }
+  }, []);
 
-    useEffect(() => {
-        const emailGuardado = JSON.parse(localStorage.getItem("email"));
-        const passwordGuardada = JSON.parse(localStorage.getItem("password"));
+  // Actualiza el checkbox y guarda o borra el correo en localStorage según corresponda
+  const handleCheckboxChange = (e) => {
+    const marcado = e.target.checked;
+    setCheckActivo(marcado);
+    try {
+      if (marcado && email.trim()) {
+        localStorage.setItem(STORAGE_EMAIL_KEY, email.trim());
+      } else {
+        localStorage.removeItem(STORAGE_EMAIL_KEY);
+      }
+    } catch {}
+  };
 
-        if (emailGuardado && passwordGuardada) {
-            setEmail(emailGuardado);
-            setPassword(passwordGuardada)
-            setCheckActivo(true)
-        }
-    }, [])
+  // Valida el formulario, envía las credenciales y redirige según el rol del usuario
+  const login = async (event) => {
+    event.preventDefault();
 
-    const clickRecordar = async (evento) => {
-
-        if (!checkActivo) {
-            localStorage.setItem("email", JSON.stringify(email));
-            localStorage.setItem("password", JSON.stringify(password));
-        } else {
-            localStorage.removeItem("email");
-            localStorage.removeItem("password");
-        }
+    if (!email.trim() || !password) {
+      setError('Por favor, completa todos los datos requeridos');
+      return;
     }
+    setEnviando(true);
+    setError('');
 
-    const handleCheckboxChange = () => {
-        setCheckActivo(!checkActivo);
-        clickRecordar();
+    try {
+      const datoUsuario = await actions.login(email.trim(), password);
+      if (datoUsuario?.token && datoUsuario?.email === email.trim()) {
+        if (checkActivo) {
+          localStorage.setItem(STORAGE_EMAIL_KEY, datoUsuario.email);
+        }
+        if (datoUsuario.rol === 'usuario') {
+          navigate('/');
+          return;
+        }
+        if (datoUsuario.rol === 'admin') {
+          navigate('/admin');
+          return;
+        }
+      }
+      setError(
+        'Los datos ingresados no coinciden con los de un usuario registrado',
+      );
+    } catch {
+      setError('Error al acceder. Inténtalo de nuevo');
+    } finally {
+      setEnviando(false);
     }
+  };
 
-
-
-
-    return (
-        <div className="container mb-5 mt-5" style={{ height: "auto" }}>
-            <h3 className="justify-text-center">FORMULARIO DE INICIO DE SESIÓN</h3>
-            <div className={`${styles.boxFormulario}`}>
-
-                <form onSubmit={(event) => login(event, email, password)} >
-                    {error && <div className="alert alert-danger" style={{ fontSize: '16px' }} role="alert">{error}</div>}
-                    <div className="mb-3">
-                        <label htmlFor="inputEmail" className="form-label text-white">Correo Electronico</label>
-                        <input type="email"
-                            className="form-control"
-                            placeholder="Introduce tu correo electrónico"
-                            onChange={(e) => setEmail(e.target.value)} value={email}
-
-                            id="inputEmail" />
-                    </div>
-
-                    <div className="mb-3">
-                        <label htmlFor="inputPassword" className="form-label text-white">Contraseña</label>
-                        <input type="password"
-                            className="form-control"
-                            placeholder="Introduce tu contraseña"
-                            onChange={(e) => setPassword(e.target.value)} value={password}
-                            id="inputPassword" />
-                    </div>
-
-                    <div className="mb-3 form-check text-start">
-                        <input type="checkbox" className="form-check-input " id="exampleCheck1" checked={checkActivo} onClick={handleCheckboxChange}
-                        />
-                        <label className="form-check-label text-white " htmlFor="exampleCheck1">Recordar mis datos</label>
-                    </div>
-                    <button type="submit" className="btn botones">Enviar</button>
-                </form>
-            </div>
+  return (
+    <>
+      <Seo
+        title='Login | Sienna Fans'
+        description='Inicia sesión en la zona de Fans de Sienna.'
+      />
+      <main className='container'>
+        <div className='d-flex flex-column justify-content-center align-items-center'>
+          <h1 className={`${styles.titulo_contacto}`}>INICIA SESIÓN</h1>
         </div>
-    )
-}
+
+        <form
+          className={`${styles.boxFormulario} text-center p-4`}
+          onSubmit={login}
+          noValidate
+        >
+          {error && (
+            <div
+              className='alert alert-danger'
+              style={{ fontSize: '16px' }}
+              role='alert'
+              aria-live='assertive'
+            >
+              {error}
+            </div>
+          )}
+          <div className='row'>
+            <div className='col'>
+              <div className='mb-3'>
+                <label
+                  htmlFor='inputEmail'
+                  className='form-label text-white'
+                >
+                  Correo Electronico
+                </label>
+                <input
+                  type='email'
+                  className={`form-control ${styles.inputs}`}
+                  placeholder='Introduce tu correo electrónico'
+                  onChange={(e) => setEmail(e.target.value)}
+                  autoComplete='email'
+                  value={email}
+                  id='inputEmail'
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className='row '>
+            <div className='col'>
+              <div className='mb-3 '>
+                <label
+                  htmlFor='inputPassword'
+                  className='form-label text-white'
+                >
+                  Contraseña
+                </label>
+                <input
+                  type='password'
+                  className={`form-control ${styles.inputs}`}
+                  placeholder='Introduce tu contraseña'
+                  autoComplete='current-password'
+                  onChange={(e) => setPassword(e.target.value)}
+                  value={password}
+                  id='inputPassword'
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className='row'>
+            <div className='col'>
+              <div className='mb-3 d-flex justify-content-center align-items-center gap-2'>
+                <input
+                  type='checkbox'
+                  className='form-check-input '
+                  id='recordarDatos'
+                  checked={checkActivo}
+                  onChange={handleCheckboxChange}
+                />
+                <label
+                  className='form-check-label text-white '
+                  htmlFor='recordarDatos'
+                >
+                  Recordar mi correo
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type='submit'
+            className='btn botones'
+            disabled={enviando}
+          >
+            {enviando ? 'Enviando...' : 'Enviar'}
+          </button>
+        </form>
+      </main>
+    </>
+  );
+};

@@ -1,3 +1,22 @@
 .botones {
   background-color: #8f00ff;
 }
+.titulo_contacto {
+  font-family: 'Lince', serif;
+  font-weight: 900;
+  margin-top: 1%;
+  margin-bottom: 1%;
+}
+
+.inputs {
+  width: 75%;
+  margin-inline: auto;
+}
+
+.boxFormulario {
+  max-width: 420px;
+  width: 100%;
+  margin-inline: auto;
+  border: white 1px dashed;
+  color: white;
+}
