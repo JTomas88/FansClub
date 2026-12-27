@@ -9,6 +9,7 @@ export const Jumbotron = ({ imagenFondo, titulo, subtitulo, referencia }) => {
     links: 'container d-flex flex-column align-items-start  text-center',
     contacto: 'container d-flex flex-column align-items-end text-center',
     inicioSesion: 'container d-flex flex-column align-items-end text-center',
+    registro: 'container d-flex flex-column align-items-start text-center',
   };
   const clasesContenedor = clasesPorReferencia[referencia] ?? 'container';
 

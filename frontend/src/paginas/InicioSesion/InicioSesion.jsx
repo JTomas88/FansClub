@@ -31,7 +31,7 @@ export const InicioSesion = () => {
       <div className='text-center mt-5'>
         <button
           type='button'
-          className='btn btn-outline-secondary'
+          className='btn btn-outline-secondary botones'
           onClick={() => navigate('/')}
         >
           Ir al inicio

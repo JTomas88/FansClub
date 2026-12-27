@@ -5,11 +5,25 @@
 .login_signup {
   font-family: 'NavBarFont';
   display: flex;
-  gap: 15px;
-  font-size: 18px;
-  font-style: normal;
-  margin-right: 5%;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
 }
+
+.btn_nav {
+  border: 1px solid black;
+  font-size: 14px;
+  padding: 0.25rem 0.75rem;
+  white-space: nowrap;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.btn_nav:hover {
+  transform: scale(1.05);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
 .login_signup button {
   cursor: pointer;
   transition: all 0.3s ease;
@@ -30,8 +44,7 @@
   z-index: 9999;
   width: 100%;
   margin: 0;
-  padding: 0.5rem 1rem; /* Padding controlado */
-  overflow-x: hidden; /* Evita que este componente desborde */
+  padding: 0.25rem 1rem;
 }
 
 .enlaces :global(.container-fluid) {
@@ -82,8 +95,43 @@ a {
   color: black;
 }
 
+@media (max-width: 1024px) {
+  .enlaces {
+    padding: 0.25rem 0.75rem;
+  }
+
+  .btn_nav {
+    font-size: 13px;
+    padding: 0.2rem 0.65rem;
+  }
+}
+
 @media (max-width: 768px) {
   .login_signup {
     font-family: 'NavBarFont';
+  }
+}
+
+@media (max-width: 576px) {
+  .enlaces {
+    padding: 0.2rem 0.5rem;
+  }
+
+  .btn_nav {
+    font-size: 12px;
+    padding: 0.25rem 0.6rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .login_signup {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .btn_nav {
+    width: 100%;
+    text-align: center;
   }
 }

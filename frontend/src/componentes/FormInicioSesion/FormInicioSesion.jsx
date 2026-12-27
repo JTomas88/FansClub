@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import styles from '../FormInicioSesion/forminiciosesion.module.css';
 import { Context } from '../../store/AppContext';
 import Seo from '../../componentes/Seo/Seo';
@@ -87,6 +87,13 @@ export const FormInicioSesion = () => {
       <main className='container'>
         <div className='d-flex flex-column justify-content-center align-items-center'>
           <h1 className={`${styles.titulo_contacto}`}>INICIA SESIÓN</h1>
+          <p
+            className={styles.advertencia}
+            role='note'
+          >
+            Proyecto de demostración: utiliza datos ficticios y no introduzcas
+            contraseñas reales.
+          </p>
         </div>
 
         <form
@@ -177,6 +184,18 @@ export const FormInicioSesion = () => {
           >
             {enviando ? 'Enviando...' : 'Enviar'}
           </button>
+          {/* Boton de registro */}
+          <div className='mt-3'>
+            <span>
+              ¿Aún no te has registrado?
+              <Link
+                to='/registro'
+                className={`btn ms-3 ${styles.boton_registro}`}
+              >
+                Regístrate
+              </Link>
+            </span>
+          </div>
         </form>
       </main>
     </>

@@ -259,7 +259,7 @@ export const Contacto = () => {
             />
           </div>
 
-          <div className='mb-3 text-center'>
+          <div className='mb-3 form-check  text-center'>
             <input
               type='checkbox'
               className='form-check-input me-2'

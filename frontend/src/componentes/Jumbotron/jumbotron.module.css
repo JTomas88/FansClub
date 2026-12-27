@@ -39,8 +39,7 @@
   margin-bottom: 0;
 }
 
-.jumbotron_edit_home::before,
-.jumbotron_edit_foto::before {
+.jumbotron_edit_home::before {
   content: '';
   position: absolute;
   top: 0;
@@ -65,26 +64,50 @@
 
 @media (max-width: 1024px) {
   .jumbotron_edit_home {
-    height: 80px;
+    height: 115px;
   }
 
-  .subtitulo_jumbo {
-    font-size: 18px;
-    height: 21px;
+  .titulo_jumbo {
+    font-size: 32px;
+    letter-spacing: 14px;
+    margin-right: -14px;
+  }
+
+  .subtitulo_jumbo p {
+    font-size: 16px;
   }
 }
 
 @media (max-width: 576px) {
+  .jumbotron_edit_home {
+    height: 96px;
+  }
+
+  .titulo_jumbo {
+    font-size: 22px;
+    letter-spacing: 6px;
+    margin-right: -6px;
+  }
+
+  .jumbotron_content_edit {
+    padding: 0 1rem;
+  }
+
+  .subtitulo_jumbo {
+    padding: 4px 8px;
+  }
+
   .subtitulo_jumbo p {
-    font-size: 10px;
-    margin: 0;
+    font-size: 12px;
     line-height: 1.2;
   }
 }
 
 @media (max-width: 375px) {
-  .subtitulo_jumbo {
+  .jumbotron_edit_home {
+    height: 88px;
+  }
+  .subtitulo_jumbo p {
     font-size: 10px;
-    height: 21px;
   }
 }
